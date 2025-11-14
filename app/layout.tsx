@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Laboratorio JS + AJAX",
@@ -13,7 +14,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className="bg-slate-100">{children}</body>
+      <body className="bg-slate-100">
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
