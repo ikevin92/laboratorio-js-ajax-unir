@@ -1,8 +1,8 @@
 # Documentación Completa - Laboratorio JavaScript + AJAX
 
-**Autor:** Kevin Echeverri  
-**Proyecto:** Laboratorio de JavaScript y AJAX  
-**Tecnologías:** Next.js 15.0.3, React, TypeScript, Tailwind CSS  
+**Autor:** Kevin Echeverri
+**Proyecto:** Laboratorio de JavaScript y AJAX
+**Tecnologías:** Next.js 16.0.3, React, TypeScript, Tailwind CSS
 **Fecha:** 14 de Noviembre, 2025
 
 ---
@@ -44,17 +44,18 @@ Este documento detalla la implementación completa de un laboratorio educativo q
 
 ### Módulo AJAX
 
-✅ **Input de texto con URL prellenada** (`window.location.href`)  
-✅ **Botón "Mostrar contenidos"**  
+✅ **Input de texto con URL prellenada** (`window.location.href`)
+✅ **Botón "Mostrar contenidos"**
 ✅ **Visualización de:**
+
 - Contenido de la respuesta
 - Estados de la petición (readyState) en cada cambio
 - Cabeceras HTTP de la respuesta
 - Código de estado HTTP
 - Texto del código de estado
 
-✅ **Manejo de errores**  
-✅ **Estilos con Tailwind CSS**  
+✅ **Manejo de errores**
+✅ **Estilos con Tailwind CSS**
 ✅ **API Route como proxy para evitar CORS**
 
 ---
@@ -238,6 +239,7 @@ export function countVowels(frase: string): Record<string, number> {
 **Frase:** "Programación orientada a objetos"
 
 **Resultado:**
+
 ```typescript
 {
   a: 5,  // ProgrAmAción orientAdA A objetos
@@ -296,6 +298,7 @@ const [url, setUrl] = useState(() => {
 ```
 
 **Ventajas:**
+
 - Evita problemas de SSR (Server Side Rendering)
 - No causa re-renders innecesarios
 - Maneja correctamente el ciclo de vida de React
@@ -375,6 +378,7 @@ setReadyStateHistory((prev) => [...prev, stateText]);
 ```
 
 **Resultado visual típico:**
+
 ```
 Estados de la petición:
 1. 1 - Cargando (open)
@@ -536,19 +540,23 @@ export async function GET(request: NextRequest) {
 ### 5.2 Principios Aplicados
 
 #### 1. **Separation of Concerns (SoC)**
+
 - Lógica de negocio en `/lib`
 - Componentes UI en `/components`
 - API Routes en `/app/api`
 
 #### 2. **Single Responsibility Principle (SRP)**
+
 - Cada función tiene una única responsabilidad
 - Cada componente renderiza una única tarjeta/funcionalidad
 
 #### 3. **DRY (Don't Repeat Yourself)**
+
 - Funciones reutilizables para normalización de texto
 - Mapeo centralizado de estados AJAX
 
 #### 4. **Composición sobre Herencia**
+
 - Componentes funcionales componibles
 - Hooks de React para compartir lógica
 
@@ -689,6 +697,7 @@ const normalizado = texto
 ```
 
 **Resultado:**
+
 ```
 "José" → "Jose"
 "Café" → "Cafe"
@@ -708,12 +717,14 @@ const normalizado = texto
 ### 7.1 Objetivos Cumplidos
 
 ✅ **Todos los ejercicios de JavaScript implementados**
+
 - Palíndromo con normalización completa
 - Comparador de números con tipos estrictos
 - Extracción de vocales únicas
 - Contador completo de vocales
 
 ✅ **Módulo AJAX completo**
+
 - XMLHttpRequest (no fetch)
 - Historial de estados readyState
 - Visualización de cabeceras
@@ -722,6 +733,7 @@ const normalizado = texto
 - API Route proxy funcional
 
 ✅ **Arquitectura limpia**
+
 - Separación de lógica y presentación
 - Componentes reutilizables
 - Tipado fuerte con TypeScript
@@ -754,8 +766,8 @@ const normalizado = texto
 
 ### 7.3 Tecnologías Dominadas
 
-- ✅ Next.js 15 con App Router
-- ✅ React 18 con Hooks
+- ✅ Next.js 16 con App Router
+- ✅ React 10 con Hooks
 - ✅ TypeScript avanzado
 - ✅ Tailwind CSS utility-first
 - ✅ XMLHttpRequest API nativa
@@ -802,7 +814,7 @@ const normalizado = texto
 
 ---
 
-**Documento elaborado por Kevin Echeverri**  
-**Proyecto:** Laboratorio JavaScript + AJAX  
-**Fecha:** 14 de Noviembre, 2025  
+**Documento elaborado por Kevin Echeverri**
+**Proyecto:** Laboratorio JavaScript + AJAX
+**Fecha:** 14 de Noviembre, 2025
 **Versión:** 1.0
