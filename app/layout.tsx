@@ -1,6 +1,6 @@
+import Footer from "@/components/Footer";
 import type { Metadata } from "next";
 import "./globals.css";
-import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Laboratorio JS + AJAX",
