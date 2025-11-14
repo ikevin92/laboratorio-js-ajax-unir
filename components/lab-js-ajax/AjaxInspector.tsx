@@ -109,7 +109,10 @@ export default function AjaxInspector() {
             </p>
             <div className="space-y-1">
               {readyStateHistory.map((state, index) => (
-                <p key={index} className="text-xs text-blue-700 font-mono">
+                <p
+                  key={index}
+                  className="text-xs text-blue-700 font-mono"
+                >
                   {index + 1}. {state}
                 </p>
               ))}
