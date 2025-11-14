@@ -11,7 +11,7 @@ export default function AjaxInspector() {
     return "";
   });
   const [loading, setLoading] = useState(false);
-  const [readyStateText, setReadyStateText] = useState("");
+  const [readyStateHistory, setReadyStateHistory] = useState<string[]>([]);
   const [statusCode, setStatusCode] = useState<number | null>(null);
   const [statusText, setStatusText] = useState("");
   const [headers, setHeaders] = useState("");
@@ -26,7 +26,7 @@ export default function AjaxInspector() {
 
     setLoading(true);
     setError("");
-    setReadyStateText("");
+    setReadyStateHistory([]);
     setStatusCode(null);
     setStatusText("");
     setHeaders("");
@@ -35,7 +35,8 @@ export default function AjaxInspector() {
     const xhr = new XMLHttpRequest();
 
     xhr.onreadystatechange = () => {
-      setReadyStateText(mapReadyState(xhr.readyState));
+      const stateText = mapReadyState(xhr.readyState);
+      setReadyStateHistory((prev) => [...prev, stateText]);
 
       if (xhr.readyState === 2) {
         const allHeaders = xhr.getAllResponseHeaders();
@@ -101,11 +102,18 @@ export default function AjaxInspector() {
           {loading ? "Cargando..." : "Mostrar contenidos"}
         </button>
 
-        {readyStateText && (
-          <div className="p-3 bg-blue-50 rounded-lg border border-blue-200">
-            <p className="text-sm font-medium text-blue-800">
-              Estado: {readyStateText}
+        {readyStateHistory.length > 0 && (
+          <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
+            <p className="text-sm font-medium text-blue-800 mb-2">
+              Estados de la petición:
             </p>
+            <div className="space-y-1">
+              {readyStateHistory.map((state, index) => (
+                <p key={index} className="text-xs text-blue-700 font-mono">
+                  {index + 1}. {state}
+                </p>
+              ))}
+            </div>
           </div>
         )}
 
